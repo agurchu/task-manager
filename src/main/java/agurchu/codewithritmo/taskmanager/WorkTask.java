@@ -1,5 +1,7 @@
 package agurchu.codewithritmo.taskmanager;
 
+import java.util.Objects;
+
 public class WorkTask extends Task {
     private String taskName;
     private String dueDate;
@@ -7,49 +9,64 @@ public class WorkTask extends Task {
     private final String priority = "Medium";
 
     public WorkTask() {
-        // TODO: Initialize default values
+        taskName = "Work Task";
+        dueDate = "2025-01-01";
+        estimatedTime = 60;
     }
 
     public WorkTask(String taskName, String dueDate, int estimatedTime) {
-        // TODO: Initialize with provided values
+        this.taskName = taskName;
+        this.dueDate = dueDate;
+        this.estimatedTime = estimatedTime;
     }
 
     @Override
     public String getTaskName() {
-        // TODO: Return the task name
-        return null;
+
+        return taskName;
     }
 
     @Override
     public void setTaskName(String taskName) {
-        // TODO: Set the task name
+        this.taskName = taskName;
     }
 
     @Override
     public String getDueDate() {
-        // TODO: Return the due date
-        return null;
+
+        return dueDate;
     }
 
     @Override
     public void setDueDate(String dueDate) {
-        // TODO: Set the due date
+        this.dueDate=dueDate;
     }
 
     @Override
     public int getEstimatedTime() {
-        // TODO: Return the estimated time
-        return 0;
+
+        return estimatedTime;
     }
 
     @Override
     public void setEstimatedTime(int estimatedTime) {
-        // TODO: Set the estimated time
+        this.estimatedTime = Math.max(estimatedTime, 0);
     }
 
     @Override
     public String getPriority() {
-        // TODO: Return the task priority
-        return null;
+
+        return priority;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof WorkTask that)) return false;
+        return estimatedTime == that.estimatedTime && Objects.equals(taskName, that.taskName) && Objects.equals(dueDate, that.dueDate) && Objects.equals(priority, that.priority);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(taskName, dueDate, estimatedTime, priority);
     }
 }
